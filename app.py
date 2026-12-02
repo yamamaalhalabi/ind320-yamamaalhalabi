@@ -1,13 +1,22 @@
-﻿import streamlit as st
+﻿"""Entry point of the Streamlit app: page settings and the grouped sidebar menu.
+
+Each page lives in the pages/ folder. The selections that several pages share
+(area, year, weather property, period) are kept in st.session_state.
+"""
+import streamlit as st
 
 # Page settings must be the first Streamlit call; the pages below do not set their own
-st.set_page_config(page_title="IND320", page_icon=":material/bolt:", layout="wide")
+st.set_page_config(
+    page_title="IND320 - Reservoirs, weather and power flows",
+    page_icon=":material/bolt:",
+    layout="wide",
+)
 
 # Shared selections used by several pages (updated by the map and the selectors)
 st.session_state.setdefault("area", "NO 3")      # selected price area
 st.session_state.setdefault("year", 2024)        # selected year
 
-# Sidebar menu with groups (Explore, Analysis, ...). More pages are added below as they are built.
+# Sidebar menu with groups: Overview, Explore, Analysis, Forecast and Info
 pages = {
     "Overview": [
         st.Page("pages/1_Home.py", title="Home", icon=":material/home:", default=True),
