@@ -178,7 +178,7 @@ def fc_trace(k):
 # One frame per forecast week; only the forecast trace changes between frames
 frames = [go.Frame(name=str(k), data=[traces_static, fc_trace(k), actual_trace], traces=[0, 1, 2])
           for k in range(1, len(pred) + 1)]
-fig = go.Figure(data=[traces_static, fc_trace(1), actual_trace], frames=frames)
+fig = go.Figure(data=[traces_static, fc_trace(len(pred)), actual_trace], frames=frames)
 fig.update_layout(
     height=520,
     yaxis_title="Fill ratio",
@@ -193,6 +193,7 @@ fig.update_layout(
     )],
     sliders=[dict(
         currentvalue={"prefix": "Forecast week: "},
+        active=len(pred) - 1,  # start at the last week, so the whole forecast is visible
         steps=[dict(label=str(i + 1), method="animate",
                     args=[[str(i + 1)], {"frame": {"duration": 0, "redraw": True}, "mode": "immediate"}])
                for i in range(len(pred))],
